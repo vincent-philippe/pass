@@ -2,9 +2,12 @@ services:
   app:
     build:
       context: ../
-      dockerfile: Dockerfile
-      target: prod
+      dockerfile: ./docker/Dockerfile
+      target: base
     entrypoint: ["/entrypoint.sh"]
-    environment:
-      - UID=${UID:-$(id -u)}
-      - GUID=${GUID:-$(id -g)}
+    volumes:
+      - ../app:/usr/src/app
+      - db_data:/usr/src/app/data/
+volumes:
+  db_data:
+    external: true
